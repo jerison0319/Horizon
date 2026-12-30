@@ -1,0 +1,1 @@
+Public WordPress core, plugin and theme vulnerability advisories, security releases and patch notices for site maintainers. Include component, CVE, severity, affected and fixed versions, remediation and known exploitation only when explicitly supported by the advisory. Flag missing patch information. Omit exploit procedures, payloads and target discovery.

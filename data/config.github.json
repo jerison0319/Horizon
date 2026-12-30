@@ -8,26 +8,33 @@
     "max_tokens": 8192,
     "throttle_sec": 1,
     "languages": [
-      "zh",
-      "en"
+      "zh"
     ],
     "analysis_concurrency": 5,
     "enrichment_concurrency": 5
   },
   "processing": {
-    "profiles_dir": "profiles",
-    "default_profile": "tech-news",
+    "profiles_dir": "daily-profiles",
+    "default_profile": "models",
     "profile_settings": {
-      "tech-news": {
-        "threshold": 7.0,
+      "agents": {
+        "threshold": 6,
         "topic_dedup": true
       },
-      "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
+      "coding": {
+        "threshold": 6,
+        "topic_dedup": true
       },
-      "finance-news": {
-        "threshold": 7.0,
+      "trending": {
+        "threshold": 6,
+        "topic_dedup": true
+      },
+      "models": {
+        "threshold": 6,
+        "topic_dedup": true
+      },
+      "wordpress": {
+        "threshold": 5,
         "topic_dedup": true
       }
     }
@@ -35,127 +42,200 @@
   "sources": {
     "github": [
       {
-        "type": "user_events",
-        "username": "karpathy",
+        "type": "trending",
+        "since": "daily",
         "enabled": true,
-        "profile": "tech-news"
+        "profile": "trending",
+        "category": "github-trending"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "openai",
+        "repo": "openai-agents-python",
+        "profile": "agents",
+        "enabled": true
+      },
+      {
+        "type": "repo_releases",
+        "owner": "langchain-ai",
+        "repo": "langgraph",
+        "profile": "agents",
+        "enabled": true
+      },
+      {
+        "type": "repo_releases",
+        "owner": "crewAIInc",
+        "repo": "crewAI",
+        "profile": "agents",
+        "enabled": true
+      },
+      {
+        "type": "repo_releases",
+        "owner": "microsoft",
+        "repo": "agent-framework",
+        "profile": "agents",
+        "enabled": true
+      },
+      {
+        "type": "repo_releases",
+        "owner": "openai",
+        "repo": "codex",
+        "profile": "coding",
+        "enabled": true
+      },
+      {
+        "type": "repo_releases",
+        "owner": "anthropics",
+        "repo": "claude-code",
+        "profile": "coding",
+        "enabled": true
+      },
+      {
+        "type": "repo_releases",
+        "owner": "cline",
+        "repo": "cline",
+        "profile": "coding",
+        "enabled": true
+      },
+      {
+        "type": "repo_releases",
+        "owner": "google-gemini",
+        "repo": "gemini-cli",
+        "profile": "coding",
+        "enabled": true
+      },
+      {
+        "type": "repo_releases",
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "profile": "coding",
+        "enabled": true
+      },
+      {
+        "type": "repo_releases",
+        "owner": "huggingface",
+        "repo": "transformers",
+        "profile": "models",
+        "enabled": true
+      },
+      {
+        "type": "repo_releases",
+        "owner": "ggml-org",
+        "repo": "llama.cpp",
+        "profile": "models",
+        "enabled": true
       },
       {
         "type": "repo_releases",
         "owner": "vllm-project",
         "repo": "vllm",
-        "enabled": true,
-        "profile": "tech-news"
+        "profile": "models",
+        "enabled": true
       },
       {
         "type": "repo_releases",
         "owner": "sgl-project",
         "repo": "sglang",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "trending",
-        "enabled": true,
-        "category": "github-trending",
-        "profile": "tech-news"
+        "profile": "models",
+        "enabled": true
       }
     ],
-    "hackernews": {
-      "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150,
-      "profile": "tech-news"
-    },
     "rss": [
+      {
+        "name": "OpenAI",
+        "url": "https://openai.com/news/rss.xml",
+        "enabled": true,
+        "profile": [
+          "agents",
+          "coding",
+          "models"
+        ]
+      },
+      {
+        "name": "Google AI",
+        "url": "https://blog.google/technology/ai/rss/",
+        "enabled": true,
+        "profile": [
+          "agents",
+          "coding",
+          "models"
+        ]
+      },
+      {
+        "name": "Hugging Face",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "enabled": true,
+        "profile": [
+          "agents",
+          "coding",
+          "models"
+        ]
+      },
       {
         "name": "Simon Willison",
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
-        "category": "ai-tools",
-        "profile": "tech-news"
+        "profile": [
+          "agents",
+          "coding",
+          "models"
+        ]
       },
       {
-        "name": "vLLM Blog",
+        "name": "GitHub Changelog",
+        "url": "https://github.blog/changelog/feed/",
+        "enabled": true,
+        "profile": "coding"
+      },
+      {
+        "name": "vLLM",
         "url": "https://vllm.ai/blog/rss.xml",
         "enabled": true,
-        "category": "llm-inference",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "profile": "models"
       },
       {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
+        "name": "WordPress Security",
+        "url": "https://wordpress.org/news/category/security/feed/",
         "enabled": true,
-        "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
+        "profile": "wordpress"
       },
       {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "name": "Wordfence",
+        "url": "https://www.wordfence.com/blog/feed/",
         "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
+        "profile": "wordpress"
       },
       {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
+        "name": "Patchstack",
+        "url": "https://patchstack.com/feed/",
         "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
+        "profile": "wordpress"
       },
       {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
+        "name": "WPScan",
+        "url": "https://wpscan.com/blog/feed/",
         "enabled": true,
-        "category": "linux-kernel",
-        "profile": "tech-news"
+        "profile": "wordpress"
       }
     ],
-    "reddit": {
+    "hackernews": {
       "enabled": true,
-      "subreddits": [
-        {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        }
-      ],
-      "users": [],
-      "fetch_comments": 10
+      "fetch_top_stories": 25,
+      "min_score": 100,
+      "profile": [
+        "agents",
+        "coding",
+        "models",
+        "wordpress"
+      ]
+    },
+    "reddit": {
+      "enabled": false,
+      "subreddits": []
     },
     "telegram": {
-      "enabled": true,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
-        }
-      ]
+      "enabled": false,
+      "channels": []
     }
   },
   "collection": {
@@ -164,16 +244,18 @@
   "digest": {
     "max_items": null,
     "profile_order": [
-      "tech-news",
-      "tech-blog",
-      "finance-news"
+      "agents",
+      "coding",
+      "trending",
+      "models",
+      "wordpress"
     ],
     "category_groups": {},
     "default_group": "other",
     "default_group_limit": null
   },
   "webhook": {
-    "enabled": true,
+    "enabled": false,
     "url_env": "HORIZON_WEBHOOK_URL",
     "delivery": "summary_and_items",
     "overview_position": "last",

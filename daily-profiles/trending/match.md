@@ -1,0 +1,1 @@
+GitHub Trending projects across all domains. Favor useful, distinctive projects with clear applications. Explain the use case, repository and adoption signals. Distinguish daily stars from total stars. Only state license terms if verified.
